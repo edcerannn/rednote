@@ -1,0 +1,265 @@
+{
+  "$schema": "https://unpkg.com/flare-plugin-sdk@0.1.0-beta.13/skill/flare-plugin/manifest.schema.json",
+  "schemaVersion": 1,
+  "apiVersion": 2,
+  "id": "dev.chasen.xiaohongshu",
+  "version": "0.2.10",
+  "defaultLocale": "zh-Hans",
+  "name": {
+    "key": "plugin.name",
+    "fallback": "Rednote"
+  },
+  "description": {
+    "key": "plugin.description",
+    "fallback": "Browse Rednote notes without signing in"
+  },
+  "permissions": {
+    "mediaNetwork": true
+  },
+  "platform": {
+    "id": "xiaohongshu",
+    "name": {
+      "key": "platform.name",
+      "fallback": "Rednote"
+    },
+    "description": {
+      "key": "platform.description",
+      "fallback": "Read the explore feed and note details"
+    },
+    "recommendedOrigins": [
+      {
+        "origin": "https://www.xiaohongshu.com",
+        "name": {
+          "key": "platform.name",
+          "fallback": "Xiaohongshu"
+        }
+      }
+    ],
+    "allowCustomOrigin": false,
+    "guest": {
+      "enabled": true,
+      "origin": "https://www.xiaohongshu.com"
+    },
+    "capabilities": {
+      "flare.datasource.timeline/v1": {
+        "operations": {
+          "page": {
+            "directions": [
+              "refresh",
+              "older"
+            ]
+          }
+        }
+      },
+      "flare.datasource.post/v1": {
+        "operations": {
+          "detail": {}
+        }
+      },
+      "flare.datasource.profile/v1": {
+        "operations": {
+          "byId": {},
+          "byHandle": {}
+        }
+      },
+      "flare.datasource.account-capabilities/v1": {
+        "operations": {
+          "negotiate": {}
+        }
+      }
+    },
+    "timelines": [
+      {
+        "id": "recommend",
+        "title": {
+          "key": "timeline.recommend",
+          "fallback": "推荐"
+        },
+        "icon": "Home",
+        "display": "List",
+        "defaultForNewAccount": true
+      },
+      {
+        "id": "fashion",
+        "title": {
+          "key": "timeline.fashion",
+          "fallback": "时尚"
+        },
+        "icon": "Featured",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.fashion_v3"
+        }
+      },
+      {
+        "id": "food",
+        "title": {
+          "key": "timeline.food",
+          "fallback": "美食"
+        },
+        "icon": "Local",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.food_v3"
+        }
+      },
+      {
+        "id": "cosmetics",
+        "title": {
+          "key": "timeline.cosmetics",
+          "fallback": "美妆"
+        },
+        "icon": "Heart",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.cosmetics_v3"
+        }
+      },
+      {
+        "id": "movie",
+        "title": {
+          "key": "timeline.movie",
+          "fallback": "影视"
+        },
+        "icon": "Featured",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.movie_and_tv_v3"
+        }
+      },
+      {
+        "id": "career",
+        "title": {
+          "key": "timeline.career",
+          "fallback": "职场"
+        },
+        "icon": "List",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.career_v3"
+        }
+      },
+      {
+        "id": "love",
+        "title": {
+          "key": "timeline.love",
+          "fallback": "情感"
+        },
+        "icon": "Heart",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.love_v3"
+        }
+      },
+      {
+        "id": "household",
+        "title": {
+          "key": "timeline.household",
+          "fallback": "家居"
+        },
+        "icon": "Home",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.household_product_v3"
+        }
+      },
+      {
+        "id": "gaming",
+        "title": {
+          "key": "timeline.gaming",
+          "fallback": "游戏"
+        },
+        "icon": "Featured",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.gaming_v3"
+        }
+      },
+      {
+        "id": "travel",
+        "title": {
+          "key": "timeline.travel",
+          "fallback": "旅行"
+        },
+        "icon": "World",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.travel_v3"
+        }
+      },
+      {
+        "id": "fitness",
+        "title": {
+          "key": "timeline.fitness",
+          "fallback": "健身"
+        },
+        "icon": "Like",
+        "display": "List",
+        "parameters": {
+          "channel": "homefeed.fitness_v3"
+        }
+      }
+    ],
+    "loginMethods": [
+      {
+        "id": "cookie",
+        "interaction": "CredentialImport",
+        "title": {
+          "key": "login.cookie.title",
+          "fallback": "Paste a Cookie"
+        },
+        "description": {
+          "key": "login.cookie.description",
+          "fallback": "Sign in on a desktop browser, then paste the Cookie header"
+        },
+        "fields": [
+          {
+            "id": "cookie",
+            "type": "Secret",
+            "label": {
+              "key": "login.cookie.field",
+              "fallback": "Cookie"
+            },
+            "placeholder": {
+              "key": "login.cookie.placeholder",
+              "fallback": "web_session=...; a1=...; webId=..."
+            },
+            "required": true
+          }
+        ]
+      }
+    ],
+    "detector": {
+      "priority": 100
+    },
+    "permissions": {
+      "mediaNetwork": true
+    },
+    "deepLinks": [
+      {
+        "path": [
+          {
+            "type": "literal",
+            "value": "user"
+          },
+          {
+            "type": "literal",
+            "value": "profile"
+          },
+          {
+            "type": "capture",
+            "name": "id"
+          }
+        ],
+        "target": {
+          "type": "Profile",
+          "value": "{id}"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "entry": "settings/index.html",
+    "bridgeVersion": 1
+  }
+}
