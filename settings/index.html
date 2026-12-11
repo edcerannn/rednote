@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rednote 浏览设置</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Rednote</h1>
+    <p class="sub">浏览偏好只保存在本机插件存储里。</p>
+  </header>
+
+  <section class="group">
+    <label class="row">
+      <span>
+        <strong>隐藏视频笔记</strong>
+        <small>在推荐流和频道里跳过视频卡片。</small>
+      </span>
+      <input id="hideVideos" type="checkbox" role="switch">
+    </label>
+  </section>
+
+  <section class="group">
+    <label class="field">
+      <strong>关键词屏蔽</strong>
+      <small>标题包含任意关键词时隐藏，换行或逗号分隔。</small>
+      <textarea id="blockedKeywords" rows="4" placeholder="例如：广告, 推广"></textarea>
+    </label>
+    <button id="save" type="button">保存</button>
+  </section>
+
+  <p id="status" role="status"></p>
+</main>
+<script type="module" src="settings.mjs"></script>
+</body>
+</html>
